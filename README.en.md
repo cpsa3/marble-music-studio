@@ -199,27 +199,11 @@ See **[docs/PRIVATE_VAULT_GUIDE.md](./docs/PRIVATE_VAULT_GUIDE.md)** for full sc
 
 <br />
 
-```mermaid
-flowchart TD
-  subgraph S1["1 · Input &amp; Acoustic Analysis (Zero Python / Optional AI)"]
-    direction LR
-    IN["Local Audio / MIDI / LRC<br/>(Demos or Private Vault)"] --> ANA["Onset Detection &amp; Multilingual<br/>Tokenizer (ZH / EN / JA / KO / EU)"]
-    ANA --> REC["Acoustic DNA Recommender &amp;<br/>45s Highlight Detector"]
-  end
-
-  subgraph S2["2 · Inverse-Physics Solvers &amp; Automated Gates"]
-    direction LR
-    SOL["6 Orthogonal Physics Solvers<br/>(M1～M6)"] --> GATE["15-Point Automated Gates<br/>(Sync / Bounds / Zero-Overlap)"]
-  end
-
-  subgraph S3["3 · Rendering &amp; Dual Delivery"]
-    direction LR
-    REN["9 Visual Engines<br/>(2.5D Hand-Journal + Three.js 3D / Cycles 2K)"] --> WEB["Interactive Web Studio<br/>(Local Dev &amp; GitHub Pages)"]
-    REN --> VID["60fps 1080p BT.709 MP4 +<br/>Optional Foley &amp; 3-Platform Covers"]
-  end
-
-  S1 --> S2 --> S3
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/architecture-en-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/architecture-en-light.svg" />
+  <img src="./docs/assets/architecture-en-light.svg" alt="Marble Music Studio Four-Layer Architecture" width="100%" />
+</picture>
 
 </details>
 

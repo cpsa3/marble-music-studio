@@ -1020,9 +1020,9 @@ try {
       const resolved = path.resolve(ROOT, target);
       assert(fs.existsSync(resolved), `Broken relative link "${target}" in ${docRel}`);
     }
-    for (const m of docTxt.matchAll(/src="(\.\/[^"]+)"/g)) {
+    for (const m of docTxt.matchAll(/(?:src|srcset)="(\.\/[^"]+)"/g)) {
       const resolved = path.resolve(ROOT, m[1]);
-      assert(fs.existsSync(resolved), `Broken image src "${m[1]}" in ${docRel}`);
+      assert(fs.existsSync(resolved), `Broken asset src/srcset "${m[1]}" in ${docRel}`);
     }
   }
   const ciYml = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');

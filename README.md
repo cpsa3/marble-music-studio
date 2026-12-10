@@ -215,27 +215,11 @@ npm run studio -- render my-song --style auto --auto-clip
 
 <br />
 
-```mermaid
-flowchart TD
-  subgraph S1["1 · 输入与声学解析（零 Python / 可选 AI 对齐）"]
-    direction LR
-    IN["本地音频 / MIDI / LRC<br/>（内置示范曲或私有作品库）"] --> ANA["声学起音分析 ＋ 多语种分词<br/>（中 / 英 / 日 / 韩 / 欧文）"]
-    ANA --> REC["声学 DNA 风格推荐 ＋<br/>45s 黄金高潮窗口检测"]
-  end
-
-  subgraph S2["2 · 逆向物理编舞与质量门禁"]
-    direction LR
-    SOL["6 大正交牛顿物理求解器<br/>（M1～M6）"] --> GATE["15 项自动化放行门禁<br/>（踩点精度 / 边界 / 0 叠字）"]
-  end
-
-  subgraph S3["3 · 渲染引擎与双端交付"]
-    direction LR
-    REN["9 种视觉引擎<br/>（2.5D 手账 ＋ Three.js 3D / Cycles 2K）"] --> WEB["浏览器实时工作台<br/>（本地与 GitHub Pages）"]
-    REN --> VID["60fps 1080p BT.709 成片 ＋<br/>可选物理拟音与三平台封面"]
-  end
-
-  S1 --> S2 --> S3
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/architecture-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/architecture-light.svg" />
+  <img src="./docs/assets/architecture-light.svg" alt="Marble Music Studio 四层正交架构图" width="100%" />
+</picture>
 
 </details>
 
