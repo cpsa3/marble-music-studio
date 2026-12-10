@@ -1,136 +1,41 @@
 <div align="center">
 
-# 🎵 Marble Music Studio
+# Marble Music Studio
 
-**Drop in any song — generate zero-miss, true-physics marble music videos in 30 seconds**
+**Drop in any song and generate beat-accurate physics marble music videos in 30 seconds — from 2.5D hand-journals to 3D stages.**
 
 [简体中文](./README.md) · **English**
-
-<p>
-  <a href="#quick-start"><img src="https://img.shields.io/badge/⚡%2030s%20Quickstart-Zero%20Python%20Core-2563eb?style=for-the-badge" alt="30s Quickstart" /></a>
-  <a href="#gallery"><img src="https://img.shields.io/badge/🎨%20Visual%20Gallery-2.5D%20Journal%20%2B%203D%20Stages-d97706?style=for-the-badge" alt="Visual Gallery" /></a>
-</p>
 
 <p>
   <a href="https://github.com/cpsa3/marble-music-studio/actions/workflows/ci.yml"><img src="https://github.com/cpsa3/marble-music-studio/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
   <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/release-v1.0.0-0ea5e9.svg?style=flat-square" alt="Release v1.0.0" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981.svg?style=flat-square" alt="License: MIT" /></a>
-  <img src="https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg?style=flat-square" alt="Node.js >= 20" />
-  <img src="https://img.shields.io/badge/Modes-9%20Visual%20Engines%20(2.5D%20%2B%203D)-8b5cf6.svg?style=flat-square" alt="9 Visual Engines" />
-  <img src="https://img.shields.io/badge/OS-macOS%20%7C%20Linux%20%7C%20Windows-475569.svg?style=flat-square" alt="Cross Platform" />
 </p>
 
 <p>
-  <a href="#why">Why It Exists</a> ·
-  <a href="#gallery">Visual Gallery</a> ·
-  <a href="#quick-start">30s Quickstart</a> ·
-  <a href="#cli">CLI Cheat Sheet</a> ·
+  <a href="#quick-start">Quickstart</a> ·
+  <a href="#gallery">Gallery</a> ·
+  <a href="#philosophy">Philosophy</a> ·
+  <a href="#architecture">Architecture</a> ·
   <a href="#private-vault">Private Vault</a> ·
-  <a href="#architecture">Architecture</a>
+  <a href="#cli">CLI Reference</a>
 </p>
 
-</div>
-
-<div align="center">
-  <img src="./docs/assets/demo-hero.webp" alt="Marble Music Studio live rendered 3-panel showcase: M1 2.5D Hand-Journal, S7 Crystal Shatter Corridor, S5 Rain Lotus Water Mirror" width="800" />
-  <br />
-  <sub>🎬 <b>100% live engine renders</b> — Left: <code>M1</code> 2.5D Hand-Journal · Center: <code>S7</code> Optical Crystal Shatter Corridor · Right: <code>S5</code> Rain Lotus Water Mirror</sub>
-</div>
-
----
-
-<a id="why"></a>
-
-## Why Marble Music Studio?
-
-Most audio visualizers merely pulse randomly with volume, while hand-keyframing synchronized marble physics in Blender or After Effects takes days. **Marble Music Studio** unites **inverse Newtonian physics choreography**, **2.5D hand-journal layout craft**, and **Blender Cycles 2K baked + Three.js linear HDR 3D stages** into one zero-build studio.
-
-> [!IMPORTANT]
-> **First Principle: Notes First, Physics Inversely Solved** — Instead of dropping a marble and hoping it hits the beat, the engine parses millisecond note/lyric timings first and **inversely solves exact Newtonian parabolas, impact bumper angles, and camera trajectories**, verified by automated 15-point layout/sync release gates.
-
-| Pain Point | Common Failure Mode | Marble Music Studio |
-| :--- | :--- | :--- |
-| **Loose beat sync** | Random bouncing drifts out of rhythm within seconds | **6 inverse-physics solvers (`M1`～`M6`)** with 15-point automated sync, framing & zero-overlap gates |
-| **Single visual template** | One repetitive aesthetic regardless of song mood | **9 live-switchable modes (2.5D hand-journal + 3D stages)** with acoustic DNA Top-3 style recommendation |
-| **Copyright contamination** | Bundling commercial songs in OSS or losing workflow for personal tracks | **3 copyright-free demos built-in** + cleanly decoupled external **Private Creator Vault** (`MARBLE_VAULT_DIR`) |
-
----
-
-<a id="gallery"></a>
-
-## Live Visual Gallery (2.5D Hand-Journal + 3D Stage Universe)
-
-All clips below are rendered directly by the engine with zero post-production (3 animated flagship previews below; the public repository ships with 3 copyright-free demos and mounts any personal music via a decoupled local Private Vault):
-
-<table>
-  <tr>
-    <td align="center" width="33.3%">
-      <img src="./docs/assets/demo-style-journal.webp" alt="M1 2.5D Vertical Hand-Journal Cascade animated preview" /><br />
-      <sub><b>M1 · 2.5D Vertical Hand-Journal</b><br /><code>vertical-cascade</code> (9:16) · 5 sticker palettes, die-cut props &amp; embedded karaoke cards</sub>
-    </td>
-    <td align="center" width="33.3%">
-      <img src="./docs/assets/demo-style-crystal.webp" alt="S7 High-Speed Crystal Corridor animated preview" /><br />
-      <sub><b>M6 · S7 Optical Crystal Corridor</b><br /><code>cyber-pulse-highway</code> · Three.js linear HDR crystal shatter, wet obsidian SSR &amp; finale glass curtain</sub>
-    </td>
-    <td align="center" width="33.3%">
-      <img src="./docs/assets/demo-style-lotus.webp" alt="S5 Rain Lotus Water Mirror animated preview" /><br />
-      <sub><b>M4 · S5 Rain Lotus Water Mirror</b><br /><code>rain-lotus-mirror</code> · Cycles 2K dual-state pond, golden mandala chords &amp; live GPU caustics</sub>
-    </td>
-  </tr>
-</table>
-
-<table>
-  <tr>
-    <td align="center" width="36%">
-      <img src="./docs/assets/gallery-s8-astrolabe.webp" alt="S8 Mechanical Orbital Astrolabe" height="360" /><br />
-      <sub><b>M4 · S8 Mechanical Astrolabe</b><br /><code>orbital-astrolabe</code> · Cycles 18K brass concentric rings &amp; harmonic chord trails</sub>
-    </td>
-    <td align="center" width="64%">
-      <img src="./docs/assets/gallery-m2-scroll.webp" alt="M2 16:9 Horizontal Hand-Journal Scroll" height="360" /><br />
-      <sub><b>M2 · 16:9 Horizontal Parallax Scroll</b><br /><code>horizontal-runner</code> · Landscape hand-journal ribbon with HUD karaoke for YouTube / Bilibili</sub>
-    </td>
-  </tr>
-</table>
-
+<img src="./docs/assets/demo-hero.webp" alt="Marble Music Studio live renders: 2.5D Vertical Hand-Journal, Optical Crystal Corridor, Rain Lotus Water Mirror" width="800" />
 <br />
+<sub>Live engine renders — Left: 2.5D Vertical Hand-Journal · Center: Optical Crystal Corridor · Right: Rain Lotus Water Mirror</sub>
 
-<div align="center">
-  <img src="./docs/assets/studio-workspace.webp" alt="Interactive Browser Studio Workspace" width="860" />
-  <br />
-  <sub>🖥️ <b>Zero-Python Interactive Web Studio</b> — Play built-in demos, drag &amp; drop local MP3/WAV/MIDI/LRC (100% client-side), inspect AI style recommendations, and switch live across all 9 engines</sub>
 </div>
-
-<details>
-<summary><b>📋 Expand: All 6 Stage Templates (M1～M6) &amp; 3 Copyright-Free Demos</b></summary>
-
-<br />
-
-| Template | Archetype | Implemented Styles / Modes | Aspect | Craft Tier |
-| :---: | :--- | :--- | :---: | :--- |
-| **M1** | **Vertical Hand-Journal Cascade** | `vertical-cascade` (5 built-in sticker themes) | `9:16` | `graphic-25d` (`15/15` gate) |
-| **M2** | **Horizontal Timeline Runner** | `horizontal-runner` (parallax journal + HUD karaoke) | `16:9` | `graphic-25d` (`14/14` gate) |
-| **M3** | **Terraced Diorama / Mechanism** | `paper-diorama` (S4) · `luminous-glass` (S2) · `ink-musicbox` (S1) | `9:16` | `cycles-baked` / `procedural-v7` |
-| **M4** | **Orbital Sanctuary / Water Mirror** | `rain-lotus-mirror` (S5) · `orbital-astrolabe` (S8) | `9:16` | `cycles-baked` |
-| **M5** | **Open 3D Sky Coaster** | `coaster-3d` (S3 true XYZ drone chase &amp; portals) | `9:16` | `procedural-v7` |
-| **M6** | **High-Speed Crystal Corridor** | `cyber-pulse-highway` (S7 linear HDR + SSR + 7× shutter blur) | `9:16` | `cinema-optical` |
-
-| Demo Slug | Title | Type | Theme | License |
-| :--- | :--- | :--- | :--- | :--- |
-| `summer-breeze` | Summer Breeze | Original guitar + kalimba + original lyrics (60s) | `botanical-summer` | CC0-1.0 / MIT |
-| `shuidiaogetou` | 水调歌头 | Original pentatonic guzheng + Su Shi (1076 AD) poem (62s) | `ink-porcelain` | CC0-1.0 / Public Domain |
-| `nocturne-etude` | Moonlit Etude | Original F-minor piano etude, instrumental (70s) | `moonlit-nocturne` | CC0-1.0 / MIT |
-
-</details>
 
 ---
 
 <a id="quick-start"></a>
 
-## 30-Second Quickstart
+## Quickstart
 
-> **Prerequisite**: **Node.js >= 20** (macOS / Linux / Windows; **zero Python required** for Web Studio and core CLI rendering).
+> **Prerequisite**: Node.js ≥ 20 (macOS / Linux / Windows; no Python required for the Web Studio or core 60fps MP4 rendering).
 
-### Path A · Live Browser Studio (30 Seconds)
+### 1. Live Browser Studio (Recommended First Step)
 
 ```bash
 git clone https://github.com/cpsa3/marble-music-studio.git
@@ -140,64 +45,115 @@ npm run dev
 # Open http://127.0.0.1:8765/web/
 ```
 
-Play all 3 built-in demos, switch live across all 9 visual engines, or **drag & drop any local `.mp3 / .wav / .mid / .lrc`** onto the Studio upload dropzone (100% local in-browser processing, zero uploads).
+Play the 3 built-in copyright-free demos immediately, switch live across all 9 visual styles, or drag any local `.mp3 / .wav / .mid / .lrc` onto the upload dropzone (processed locally in the browser, never uploaded).
 
-### Path B · One-Command 60fps MP4 From Any Local Song
-
-```bash
-# Preview any local audio/MIDI + optional LRC immediately
-npm run studio -- preview ./my-song.mp3 --lrc ./my-song.lrc --open
-
-# Auto-recommend Top-3 styles + 45s golden highlight window
-npm run studio -- recommend ./my-song.mp3 --lrc ./my-song.lrc
-
-# Render 60fps 1080p BT.709 MP4 directly (zero manual config)
-npm run studio -- render ./my-song.mp3 --lrc ./my-song.lrc \
-  --style auto --aspect 9:16 --clip 45 --out ./my-marble.mp4
-```
-
-<a id="private-vault"></a>
-
-### Path C · Private Creator Vault (Using Your Own Copyrighted Songs Safely)
-
-Keep private/copyrighted audio, lyrics, and declarative per-song `theme.json` overrides strictly **outside** the open-source repo:
+### 2. Direct CLI Rendering
 
 ```bash
-npm run studio -- init ../marble-private-vault --link
-npm run studio -- import ./my-song.mp3 --lrc ./my-song.lrc
-npm run studio -- vault
-npm run studio -- render my-song --style auto --auto-clip
-```
+# Recommend Top-3 visual styles and the 45s climax window from audio features
+npm run studio -- recommend ./song.mp3 --lrc ./song.lrc
 
-See **[docs/PRIVATE_VAULT_GUIDE.md](./docs/PRIVATE_VAULT_GUIDE.md)** for full schema & `theme.json` override documentation.
+# Export a 60fps 1080p BT.709 MP4 directly
+npm run studio -- render ./song.mp3 --lrc ./song.lrc \
+  --style auto --aspect 9:16 --clip 45 --out ./output.mp4
+```
 
 ---
 
-<a id="cli"></a>
+<a id="gallery"></a>
 
-## CLI Cheat Sheet
+## Gallery & Studio
 
-| Goal | Command |
-| :--- | :--- |
-| **Inspect local environment** (Node / FFmpeg / Chrome / Python / Vault) | `npm run studio -- doctor` |
-| **List all built-in Style Packs & modes** | `npm run studio -- styles` |
-| **Capture fast 8-frame 4×2 visual contact strip** | `npm run studio -- shots summer-breeze --style paper-diorama` |
-| **Run 15-point physics & layout release gates** | `npm run studio -- audit summer-breeze --mode vertical-cascade` |
-| **Quick 6s 60fps 1080p sample render** | `npm run studio -- render summer-breeze --style paper-diorama --start 15 --duration 6 --no-covers --out /tmp/demo_6s.mp4` |
-| **Generate 3-platform cover cards** (requires Python Tier 1) | `npm run studio -- covers /tmp/demo_6s.mp4 --song summer-breeze` |
-| **Build zero-bundler static GitHub Pages site (`dist/`)** | `npm run build:pages` |
-| **Run full automated regression suite** | `npm test` |
+Every clip and frame below is rendered directly by the engine with no post-production:
+
+<table>
+  <tr>
+    <td align="center" width="33.3%">
+      <img src="./docs/assets/demo-style-journal.webp" alt="2.5D Vertical Hand-Journal animated preview" /><br />
+      <sub><b>2.5D Vertical Hand-Journal</b><br />9:16 vertical · 5 sticker palettes, die-cut props &amp; word-level karaoke</sub>
+    </td>
+    <td align="center" width="33.3%">
+      <img src="./docs/assets/demo-style-crystal.webp" alt="Optical Crystal Corridor animated preview" /><br />
+      <sub><b>Optical Crystal Corridor</b><br />Three.js linear HDR crystal shatter, wet obsidian SSR &amp; finale glass curtain</sub>
+    </td>
+    <td align="center" width="33.3%">
+      <img src="./docs/assets/demo-style-lotus.webp" alt="Rain Lotus Water Mirror animated preview" /><br />
+      <sub><b>Rain Lotus Water Mirror</b><br />Cycles 2K dual-state pond, golden mandala chord arcs &amp; live GPU caustics</sub>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" width="36%">
+      <img src="./docs/assets/gallery-s8-astrolabe.webp" alt="Mechanical Orbital Astrolabe" height="360" /><br />
+      <sub><b>Mechanical Orbital Astrolabe</b><br />Cycles-baked brass concentric rings &amp; harmonic chord geometry</sub>
+    </td>
+    <td align="center" width="64%">
+      <img src="./docs/assets/gallery-m2-scroll.webp" alt="16:9 Horizontal Hand-Journal Scroll" height="360" /><br />
+      <sub><b>16:9 Horizontal Parallax Scroll</b><br />Widescreen hand-journal ribbon with HUD karaoke for YouTube / Bilibili</sub>
+    </td>
+  </tr>
+</table>
+
+<br />
+
+<div align="center">
+  <img src="./docs/assets/studio-workspace.webp" alt="Interactive Browser Studio Workspace" width="860" />
+  <br />
+  <sub>Interactive Web Studio — Built-in demo playback, client-side audio/MIDI dropzone, acoustic style matching &amp; live switching across 9 engines</sub>
+</div>
+
+<details>
+<summary><b>All 9 Visual Modes CLI Reference &amp; 3 Built-In Copyright-Free Demos</b></summary>
+
+<br />
+
+#### 6 Stage Templates (9 Visual Modes)
+
+| Template | Stage Archetype | `--mode` / `--style` IDs | Aspect | Rendering Pipeline |
+| :---: | :--- | :--- | :---: | :--- |
+| **M1** | Vertical Hand-Journal Cascade | `vertical-cascade` (5 sticker themes) | `9:16` | `graphic-25d` (`15/15` gates) |
+| **M2** | Horizontal Timeline Scroll | `horizontal-runner` | `16:9` | `graphic-25d` (`14/14` gates) |
+| **M3** | Terraced Diorama / Mechanism | `paper-diorama` · `luminous-glass` · `ink-musicbox` | `9:16` | `cycles-baked` / `procedural-v7` |
+| **M4** | Orbital Sanctuary / Water Mirror | `rain-lotus-mirror` · `orbital-astrolabe` | `9:16` | `cycles-baked` |
+| **M5** | Open 3D Sky Coaster | `coaster-3d` | `9:16` | `procedural-v7` |
+| **M6** | High-Speed Crystal Corridor | `cyber-pulse-highway` | `9:16` | `cinema-optical` |
+
+#### 3 Built-In Copyright-Free Demos (`demos/`)
+
+| Slug | Title | Audio & Lyrics Source | Default Theme | License |
+| :--- | :--- | :--- | :--- | :--- |
+| `summer-breeze` | Summer Breeze | Original guitar + kalimba + original lyrics (60s) | `botanical-summer` | CC0-1.0 / MIT |
+| `shuidiaogetou` | 水调歌头 | Original pentatonic guzheng + Su Shi (1076 AD) poem (62s) | `ink-porcelain` | CC0-1.0 / Public Domain |
+| `nocturne-etude` | Moonlit Etude | Original F-minor piano etude, instrumental (70s) | `moonlit-nocturne` | CC0-1.0 / MIT |
+
+*(All 3 demos can be deterministically regenerated via `python3 pipeline/generate_demos.py`.)*
+
+</details>
+
+---
+
+<a id="philosophy"></a>
+
+## Design Philosophy
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/philosophy-en-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/philosophy-en-light.svg" />
+  <img src="./docs/assets/philosophy-en-light.svg" alt="Marble Music Studio Four Core Design Principles" width="100%" />
+</picture>
+
+1. **Notes First, Solve Back**: Standard audio visualizers pulse vaguely with volume, and forward physics simulations drift off-beat within seconds. This engine parses millisecond note and lyric timestamps first, then inversely solves Newtonian parabolas, impact bumper angles, and camera arcs so every hit lands on time.
+2. **Gates Over Guesswork**: Visual taste is subjective, but broken frames are objective. Before exporting, a 15-point automated audit rejects overlapping lyrics, geometry clipping, out-of-frame impacts, and sync drift.
+3. **Baked Stage × Live HDR**: Per-frame offline path tracing takes hours for a 60fps clip, while pure procedural WebGL often looks flat. Static and dual-state 2K environments are baked once in Blender Cycles (~3 minutes), then driven at 60fps by Three.js linear HDR optics and live water caustics.
+4. **Open Engine, Local Vault**: The public repository carries only code and 3 copyright-free demos. Personal or commercial songs live in an external Private Creator Vault directory so you can pull upstream engine updates without ever polluting Git history.
 
 ---
 
 <a id="architecture"></a>
 
-## Engineering & Advanced Guides
-
-<details>
-<summary><b>🏗️ System Architecture &amp; 15-Point Automated Gates</b></summary>
-
-<br />
+## System Architecture
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/architecture-en-dark.svg" />
@@ -205,49 +161,74 @@ See **[docs/PRIVATE_VAULT_GUIDE.md](./docs/PRIVATE_VAULT_GUIDE.md)** for full sc
   <img src="./docs/assets/architecture-en-light.svg" alt="Marble Music Studio Four-Layer Architecture" width="100%" />
 </picture>
 
-</details>
+Core solvers and renderers live in `engine/` as native ESM shared between the live browser studio and headless offline renderer, keeping preview and final 60fps output frame-identical.
+
+---
+
+<a id="private-vault"></a>
+
+## Using Your Own Music (Private Vault)
+
+Keep copyrighted audio, lyrics, and per-song declarative `theme.json` overrides outside the open-source repository and link the folder via git-ignored `.env.local`:
+
+```bash
+# 1) Create and link an external vault directory
+npm run studio -- init ../marble-private-vault --link
+
+# 2) Import local audio or MIDI (+ optional LRC lyrics)
+npm run studio -- import ./my-song.mp3 --lrc ./my-song.lrc
+
+# 3) Preview or render by slug (exports stay inside the vault's output/)
+npm run studio -- preview my-song
+npm run studio -- render my-song --style auto --auto-clip
+```
+
+See **[docs/PRIVATE_VAULT_GUIDE.md](./docs/PRIVATE_VAULT_GUIDE.md)** for directory layout and `theme.json` override syntax.
+
+---
+
+<a id="cli"></a>
+
+## CLI Reference & Advanced
+
+| Task | Command |
+| :--- | :--- |
+| Diagnose local runtime (Node / FFmpeg / Chrome / Python / Vault) | `npm run studio -- doctor` |
+| List all built-in styles and mode IDs | `npm run studio -- styles` |
+| Capture an 8-frame 4×2 framing check strip (~10s) | `npm run studio -- shots summer-breeze --style paper-diorama` |
+| Run 15-point layout and beat-sync release audit | `npm run studio -- audit summer-breeze --mode vertical-cascade` |
+| Generate 9:16 / 3:4 / 16:9 cover cards (requires Python Tier 1) | `npm run studio -- covers ./output.mp4 --song summer-breeze` |
+| Build static GitHub Pages bundle into `dist/` (~11.8 MB) | `npm run build:pages` |
+| Run full automated regression test suite | `npm test` |
 
 <details>
-<summary><b>🐍 Optional Python Tiers (Core vs. AI) &amp; Multi-GPU Auto-Detection</b></summary>
+<summary><b>Optional Python Tiers (Tier 1 / Tier 2) &amp; Multi-GPU Auto-Detection</b></summary>
 
 <br />
 
-| Tier | Install Command | Size | What It Unlocks |
+| Tier | Install Command | Size | What It Adds |
 | :--- | :--- | :---: | :--- |
-| **Tier 0 · Zero Python** | `npm install` | ~150 MB | Full Web Studio, GitHub Pages, CLI `preview` / `recommend` / `audit` / `import` / `render` |
-| **Tier 1 · Python Core** | `pip install -r pipeline/requirements-core.txt` | ~100 MB (no PyTorch) | Physics Foley synthesis (`synth_foley.py`), 3-platform PIL cover cards (`generate_covers.py`), demo synth |
-| **Tier 2 · Python AI** | `pip install -r pipeline/requirements-ai.txt` + `npm run setup:sofa` | ~3 GB (CUDA / MPS / CPU) | Demucs 4-stem separation + SOFA singing-voice forced alignment (`npm run studio -- align`) |
+| **Tier 0 · Default** | `npm install` | ~150 MB | Web Studio, GitHub Pages, CLI `preview` / `recommend` / `audit` / `import` / `render` |
+| **Tier 1 · Python Core** | `pip install -r pipeline/requirements-core.txt` | ~100 MB | Physics Foley synthesis (`synth_foley.py`), 3-platform cover cards (`generate_covers.py`), demo synth |
+| **Tier 2 · Python AI** | `pip install -r pipeline/requirements-ai.txt` + `npm run setup:sofa` | ~3 GB | Demucs 4-stem vocal separation + SOFA forced singing alignment (`npm run studio -- align`) |
 
-Auto-detects **CUDA -> Apple MPS -> CPU** for PyTorch and **OptiX -> CUDA -> HIP -> Metal -> oneAPI -> CPU** for Blender Cycles baking (`CYCLES_BACKEND=AUTO`).
-
-</details>
-
-<details>
-<summary><b>☁️ Deploy Live Web Studio to GitHub Pages</b></summary>
-
-<br />
-
-1. Fork or push this repository to GitHub.
-2. Open **Settings -> Pages -> Build and deployment -> Source** and choose **GitHub Actions**.
-3. Push to `main` or manually trigger **Deploy Live Web Studio to GitHub Pages** — `pipeline/build_pages.mjs` builds a subpath-safe ~11.8 MB static bundle (`dist/`) with auto-traced Three.js ESM + Draco WASM and zero `node_modules`.
+PyTorch falls back automatically across `CUDA -> Apple MPS -> CPU`; Blender Cycles baking falls back across `OptiX -> CUDA -> HIP -> Metal -> oneAPI -> CPU` (`CYCLES_BACKEND=AUTO`).
 
 </details>
 
 <details>
-<summary><b>🧭 Non-Goals &amp; Open Engine Adapter</b></summary>
+<summary><b>GitHub Pages Deployment, Non-Goals &amp; Open Adapter</b></summary>
 
 <br />
 
-- **Non-Goals**: Not a general-purpose NLE timeline editor, not a hosted multi-tenant SaaS renderer, never bundles copyrighted audio/lyrics/weights, and reserves Cycles strictly for ~3-minute static/dual-state scene baking rather than per-frame offline movie rendering.
-- **Open Adapter**: See **[docs/ENGINE_ADAPTER.md](./docs/ENGINE_ADAPTER.md)** and `.mv-studio.yaml`.
+- **Deploy Static Web Studio**: Fork or push to GitHub, set **Settings -> Pages -> Source** to **GitHub Actions**, and push to `main` (or trigger **Deploy Live Web Studio to GitHub Pages** manually). `pipeline/build_pages.mjs` emits a subpath-safe `dist/` bundle with auto-traced Three.js ESM + Draco WASM and zero `node_modules`.
+- **Non-Goals**: Not a general-purpose NLE timeline editor, not a hosted multi-tenant SaaS renderer, never bundles copyrighted audio/lyrics/weights, and never uses Cycles for per-frame offline movie rendering.
+- **Open Director Adapter**: See **[docs/ENGINE_ADAPTER.md](./docs/ENGINE_ADAPTER.md)** and `.mv-studio.yaml`.
 
 </details>
 
 ---
 
-## Community, Security & License
+**Community & License** · Contributions welcome for new sticker palettes, stage renderers, and tokenizers: [Contributing](./CONTRIBUTING.md) · [Code of Conduct](./CODE_OF_CONDUCT.md) · [Security](./SECURITY.md) · [Changelog](./CHANGELOG.md) · [Third-Party Notices](./THIRD_PARTY_NOTICES.md)
 
-- **Contributing**: [CONTRIBUTING.md](./CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
-- **Security**: [SECURITY.md](./SECURITY.md)
-- **Changelog**: [CHANGELOG.md](./CHANGELOG.md)
-- **Licensing**: Code under [MIT](./LICENSE) · Pre-Baked 3D Assets (`assets/baked/`) under CC-BY-4.0 · Built-In Demos (`demos/`) under CC0-1.0 / Public Domain · See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+Source code under [MIT License](./LICENSE) · Pre-baked 3D assets (`assets/baked/`) under CC-BY-4.0 · Built-in demos (`demos/`) under CC0-1.0 / Public Domain.

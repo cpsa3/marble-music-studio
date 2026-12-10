@@ -1,144 +1,41 @@
 <div align="center">
 
-# 🎵 Marble Music Studio
+# Marble Music Studio
 
-**丢进任意一首歌，30 秒生成零失误踩点的真物理弹珠音乐视频**
-
-*Multi-style true-physics marble music video studio — from 2.5D hand-journal cascades to 3D baked dioramas & linear HDR optical stages.*
+**拖入一首歌，30 秒生成精准踩点的物理弹珠音乐视频（支持 2.5D 手账与 3D 舞台）**
 
 **简体中文** · [English](./README.en.md)
-
-<p>
-  <a href="#quick-start"><img src="https://img.shields.io/badge/⚡%2030%20秒快速上手-零%20Python%20直接玩-2563eb?style=for-the-badge" alt="30 秒快速上手" /></a>
-  <a href="#gallery"><img src="https://img.shields.io/badge/🎨%20实机画廊-2.5D%20手账%20%2B%203D%20舞台-d97706?style=for-the-badge" alt="9 种实机风格画廊" /></a>
-</p>
 
 <p>
   <a href="https://github.com/cpsa3/marble-music-studio/actions/workflows/ci.yml"><img src="https://github.com/cpsa3/marble-music-studio/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
   <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/release-v1.0.0-0ea5e9.svg?style=flat-square" alt="Release v1.0.0" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981.svg?style=flat-square" alt="License: MIT" /></a>
-  <img src="https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg?style=flat-square" alt="Node.js >= 20" />
-  <img src="https://img.shields.io/badge/视觉引擎-9%20种风格（2.5D%20%2B%203D）-8b5cf6.svg?style=flat-square" alt="9 Visual Modes" />
-  <img src="https://img.shields.io/badge/平台-macOS%20%7C%20Linux%20%7C%20Windows-475569.svg?style=flat-square" alt="Cross Platform" />
 </p>
 
 <p>
-  <a href="#why">为什么做它</a> ·
-  <a href="#gallery">实机画廊</a> ·
-  <a href="#quick-start">30 秒上手</a> ·
-  <a href="#cli">命令速查</a> ·
-  <a href="#private-vault">私有版权曲库</a> ·
-  <a href="#architecture">技术架构</a>
+  <a href="#quick-start">快速开始</a> ·
+  <a href="#gallery">效果画廊</a> ·
+  <a href="#philosophy">设计理念</a> ·
+  <a href="#architecture">系统架构</a> ·
+  <a href="#private-vault">私有曲库</a> ·
+  <a href="#cli">命令速查</a>
 </p>
 
-</div>
-
-<div align="center">
-  <img src="./docs/assets/demo-hero.webp" alt="Marble Music Studio 三大王牌风格实机动态联播：M1 2.5D 竖屏手账、S7 暗夜水晶玻璃长廊、S5 江南雨荷水池" width="800" />
-  <br />
-  <sub>🎬 <b>100% 引擎实机渲染动图</b> — 左：<code>M1</code> 2.5D 竖屏手账贴纸 · 中：<code>S7</code> 暗夜水晶玻璃碎裂长廊 · 右：<code>S5</code> 江南雨荷暗镜水池</sub>
-</div>
-
----
-
-<a id="why"></a>
-
-## 为什么做它？
-
-市面上的音乐可视化工具大多只是让粒子随音量“瞎闪”，而手工用 Blender / AE 制作严丝合缝的音乐弹珠动画往往耗时数天。**Marble Music Studio** 将**逆向牛顿物理求解**、**2.5D 手账排版美学**与 **3D 实景光学渲染**融为一体，让创作者只需拖入一首歌，即可实时预览并导出 60fps 影院级成片。
-
-> [!IMPORTANT]
-> **核心理念：先有音符，再逆推物理世界** — 引擎不是把球丢进去碰运气，而是先解析每个音符与歌词的毫秒级时间点，再用牛顿力学**逆向反推出唯一精准的抛物线轨迹、撞击块角度与运镜曲线**，并通过自动化放行门禁保证 0 叠字、0 穿模、0 出画。
-
-| 传统痛点 | 常见问题 | Marble Music Studio 的解法 |
-| :--- | :--- | :--- |
-| **踩点靠猜，画面脱节** | 音频频谱仪单调，常规物理引擎弹跳越跑越偏 | **逆向牛顿物理求解器（`M1`～`M6`）**：逐音符反推轨道与落点，15 项自动化构图/踩点门禁兜底 |
-| **风格单一，审美疲劳** | 只有纯平面或只有廉价赛博线条，换歌不换景 | **9 种风格实时切换（2.5D 手账 ＋ 3D 实景）**：涵盖竖屏手账贴纸、16:9 横卷到 Cycles 2K 影箱/水境/星盘/水晶长廊，按歌曲意境自动推荐 Top-3 |
-| **开源易踩版权红线** | 仓库夹带商业音频不敢公开，或开源后没法做自己的歌 | **免版权示范曲 ＋ 私有作品库解耦**：开箱内置 3 首 100% 免版权示范曲；个人/版权歌曲放仓外 `Private Vault`，零污染 Git |
-
----
-
-<a id="gallery"></a>
-
-## 实机视觉画廊（2.5D 手账 ＋ 3D 风格宇宙）
-
-所有画面均由引擎 **100% 实机渲染，零后期剪辑**（下方三大王牌风格均为无声动态实机预览；公开仓库默认内置 3 首免版权示范曲，支持挂载本地私有曲库导入任意歌曲）：
-
-<table>
-  <tr>
-    <td align="center" width="33.3%">
-      <img src="./docs/assets/demo-style-journal.webp" alt="M1 2.5D 竖屏手账留白流动图" /><br />
-      <sub><b>M1 · 2.5D 竖屏手账留白流</b><br /><code>vertical-cascade</code>（9:16）· 5 套手账主题、白边模切贴纸、荧光笔逐字卡拉 OK</sub>
-    </td>
-    <td align="center" width="33.3%">
-      <img src="./docs/assets/demo-style-crystal.webp" alt="S7 暗夜水晶玻璃碎裂长廊动图" /><br />
-      <sub><b>M6 · S7 暗夜水晶玻璃长廊</b><br /><code>cyber-pulse-highway</code> · Three.js 线性 HDR 碎晶色散 ＋ 湿黑曜石 SSR 倒影 ＋ 高潮幕墙撞碎</sub>
-    </td>
-    <td align="center" width="33.3%">
-      <img src="./docs/assets/demo-style-lotus.webp" alt="S5 江南雨荷暗镜水池动图" /><br />
-      <sub><b>M4 · S5 江南雨荷暗镜水池</b><br /><code>rain-lotus-mirror</code> · Cycles 2K 双态实景荷塘 ＋ 金灯曼陀罗光轨 ＋ 实时水波焦散</sub>
-    </td>
-  </tr>
-</table>
-
-<table>
-  <tr>
-    <td align="center" width="36%">
-      <img src="./docs/assets/gallery-s8-astrolabe.webp" alt="S8 机械浑天仪" height="360" /><br />
-      <sub><b>M4 · S8 机械浑天仪实景台</b><br /><code>orbital-astrolabe</code> · Cycles 18K 黄铜三环星盘 ＋ 和弦几何光轨</sub>
-    </td>
-    <td align="center" width="64%">
-      <img src="./docs/assets/gallery-m2-scroll.webp" alt="M2 16:9 横向手账长卷" height="360" /><br />
-      <sub><b>M2 · 16:9 横向手账长卷</b><br /><code>horizontal-runner</code> · 适合 B 站 / YouTube 横屏的视差山水手账卷轴与 HUD 字幕</sub>
-    </td>
-  </tr>
-</table>
-
+<img src="./docs/assets/demo-hero.webp" alt="Marble Music Studio 引擎实机动态预览：2.5D 竖屏手账、暗夜水晶碎裂长廊、江南雨荷暗镜水池" width="800" />
 <br />
+<sub>引擎实机渲染动图 — 左：2.5D 竖屏手账 · 中：暗夜水晶碎裂长廊 · 右：江南雨荷暗镜水池</sub>
 
-<div align="center">
-  <img src="./docs/assets/studio-workspace.webp" alt="Marble Music Studio 中文浏览器交互工作台实拍" width="860" />
-  <br />
-  <sub>🖥️ <b>浏览器实时交互工作台（零 Python 启动）</b> — 支持内置示范曲一键试播、拖拽任意本地 MP3/WAV/MIDI/LRC 纯本地解析、AI 自动推荐 Top-3 风格与实时切换 9 种引擎</sub>
 </div>
-
-<details>
-<summary><b>📋 展开查看：全部 6 大舞台模版（M1～M6）与 3 首内置免版权示范曲明细</b></summary>
-
-<br />
-
-#### 6 大成熟舞台模版（9 种实时可切换视觉模式）
-
-| 模版 | 舞台原型 | 已实现风格 / 模式 | 画面比例 | 工艺代际 |
-| :---: | :--- | :--- | :---: | :--- |
-| **M1** | **竖落手账留白流** | `vertical-cascade`（内置 5 套手账贴纸配色主题） | `9:16` | `graphic-25d`（`15/15` 门禁） |
-| **M2** | **横卷时间轴长卷** | `horizontal-runner`（视差长卷 ＋ HUD 卡拉 OK） | `16:9` | `graphic-25d`（`14/14` 门禁） |
-| **M3** | **阶梯立面剧场 / 影箱** | `paper-diorama`（S4）· `luminous-glass`（S2）· `ink-musicbox`（S1） | `9:16` | `cycles-baked` / `procedural-v7` |
-| **M4** | **俯视圆台水境 / 星盘** | `rain-lotus-mirror`（S5）· `orbital-astrolabe`（S8） | `9:16` | `cycles-baked` |
-| **M5** | **开放式 3D 云海漫游** | `coaster-3d`（S3 真 XYZ 无人机追焦 ＋ 高潮穿越门） | `9:16` | `procedural-v7` |
-| **M6** | **封闭式高速水晶长廊** | `cyber-pulse-highway`（S7 线性 HDR ＋ SSR ＋ 7× 快门模糊） | `9:16` | `cinema-optical` |
-
-#### 3 首内置 100% 免版权示范曲（`demos/`）
-
-| Slug | 曲名 | 编曲与歌词来源 | 默认主题 | 开源协议 |
-| :--- | :--- | :--- | :--- | :--- |
-| `summer-breeze` | Summer Breeze | 原创吉他＋卡林巴＋原创歌词（60s） | `botanical-summer` | CC0-1.0 / MIT |
-| `shuidiaogetou` | 水调歌头 | 原创五声古筝＋苏轼（1076）公版词作（62s） | `ink-porcelain` | CC0-1.0 / Public Domain |
-| `nocturne-etude` | Moonlit Etude | 原创 F 小调钢琴练习曲、纯器乐（70s） | `moonlit-nocturne` | CC0-1.0 / MIT |
-
-*(全部 3 首示范曲均可通过 `python3 pipeline/generate_demos.py` 确定性复现。)*
-
-</details>
 
 ---
 
 <a id="quick-start"></a>
 
-## 30 秒极速上手
+## 快速开始
 
-> **前置环境**：只需 **Node.js ≥ 20**（macOS / Linux / Windows 全兼容，**核心试玩与出片零 Python 依赖**）。
+> **环境要求**：Node.js ≥ 20（支持 macOS / Linux / Windows；核心预览与 60fps 导出无需 Python）。
 
-### 路径 A · 浏览器实时试玩（推荐第一步，30 秒看效果）
+### 1. 浏览器实时工作台（推荐先试这个）
 
 ```bash
 git clone https://github.com/cpsa3/marble-music-studio.git
@@ -148,72 +45,115 @@ npm run dev
 # 浏览器打开 http://127.0.0.1:8765/web/
 ```
 
-打开工作台后，即可直接播放 3 首内置示范曲、一键切换 9 种 2.5D/3D 风格，或**把电脑上任意 `.mp3 / .wav / .mid / .lrc` 拖进右侧上传区**（100% 本地浏览器解析，绝不上传服务器）。
+打开页面即可直接播放内置的 3 首免版权示范曲、实时切换 9 种渲染风格，也可以把本机任意 `.mp3 / .wav / .mid / .lrc` 拖进右侧上传区（纯本地浏览器解析，不上传任何文件）。
 
-### 路径 B · 任意本地歌曲一条命令出片（零手动配置）
-
-无需修改任何配置文件，直接把任意本地音频或 MIDI 丢给统一 CLI：
+### 2. 命令行直接出片
 
 ```bash
-# 1) 在浏览器直接预览你的本地歌曲 + 歌词
-npm run studio -- preview ./我的歌.mp3 --lrc ./我的歌.lrc --open
+# 按歌曲声学特征推荐最匹配的 3 种风格与 45 秒高潮区间
+npm run studio -- recommend ./song.mp3 --lrc ./song.lrc
 
-# 2) 自动分析声学特征，推荐 Top-3 最佳风格与 45 秒高潮片段
-npm run studio -- recommend ./我的歌.mp3 --lrc ./我的歌.lrc
-
-# 3) 一条命令渲染 60fps 1080p BT.709 成片（自动匹配风格与高潮）
-npm run studio -- render ./我的歌.mp3 --lrc ./我的歌.lrc \
+# 直接导出 60fps 1080p BT.709 成片
+npm run studio -- render ./song.mp3 --lrc ./song.lrc \
   --style auto --aspect 9:16 --clip 45 --out ./output.mp4
 ```
 
-<a id="private-vault"></a>
+---
 
-### 路径 C · 私有版权作品库（安全制作个人/商业歌曲）
+<a id="gallery"></a>
 
-如果你要长期制作带有版权的歌曲、沉淀单曲专属逐句分镜 `theme.json`，建议把歌曲严格存放在开源仓库**外部**的独立目录（Private Creator Vault），做到**开源引擎升级与个人创作彻底解耦**：
+## 效果画廊与工作台
 
-```bash
-# 1) 在开源仓外部创建并自动关联私有作品库（写入被 .gitignore 忽略的 .env.local）
-npm run studio -- init ../marble-private-vault --link
+以下画面全部由引擎直出，未经后期剪辑：
 
-# 2) 一键导入本地音频/MIDI（＋可选 LRC），零 Python 即刻生成谱面
-npm run studio -- import ./我的歌.mp3 --lrc ./我的歌.lrc
+<table>
+  <tr>
+    <td align="center" width="33.3%">
+      <img src="./docs/assets/demo-style-journal.webp" alt="2.5D 竖屏手账留白流动图" /><br />
+      <sub><b>2.5D 竖屏手账留白流</b><br />9:16 竖屏 · 5 套配色主题、白边贴纸与逐字卡拉 OK</sub>
+    </td>
+    <td align="center" width="33.3%">
+      <img src="./docs/assets/demo-style-crystal.webp" alt="暗夜水晶碎裂长廊动图" /><br />
+      <sub><b>暗夜水晶碎裂长廊</b><br />Three.js 线性 HDR 碎晶色散、湿黑曜石倒影与高潮幕墙撞碎</sub>
+    </td>
+    <td align="center" width="33.3%">
+      <img src="./docs/assets/demo-style-lotus.webp" alt="江南雨荷暗镜水池动图" /><br />
+      <sub><b>江南雨荷暗镜水池</b><br />Cycles 2K 双态实景荷塘、金灯和弦光轨与实时水波焦散</sub>
+    </td>
+  </tr>
+</table>
 
-# 3) 按 slug 预览、门禁检查或直接渲染（成片自动输出到私有库 output/，开源仓 0 污染）
-npm run studio -- vault
-npm run studio -- preview my-song
-npm run studio -- render my-song --style auto --auto-clip
-```
+<table>
+  <tr>
+    <td align="center" width="36%">
+      <img src="./docs/assets/gallery-s8-astrolabe.webp" alt="机械浑天仪实景台" height="360" /><br />
+      <sub><b>机械浑天仪实景台</b><br />Cycles 预烘焙黄铜三环星盘与和弦几何轨迹</sub>
+    </td>
+    <td align="center" width="64%">
+      <img src="./docs/assets/gallery-m2-scroll.webp" alt="16:9 横向手账长卷" height="360" /><br />
+      <sub><b>16:9 横向手账长卷</b><br />适配 B 站 / YouTube 横屏的视差卷轴与底部 HUD 歌词</sub>
+    </td>
+  </tr>
+</table>
 
-详细目录协议与单曲 `theme.json` 覆盖语法见 **[私有作品库使用指南](./docs/PRIVATE_VAULT_GUIDE.md)**。
+<br />
+
+<div align="center">
+  <img src="./docs/assets/studio-workspace.webp" alt="Marble Music Studio 浏览器实时工作台" width="860" />
+  <br />
+  <sub>浏览器实时工作台 — 支持内置示范曲试播、本地音轨拖拽解析、声学风格推荐与 9 种引擎实时切换</sub>
+</div>
+
+<details>
+<summary><b>全部 9 种渲染模式 CLI 参数对照与 3 首内置示范曲</b></summary>
+
+<br />
+
+#### 6 大舞台模版（9 种渲染模式）
+
+| 模版 | 舞台类型 | `--mode` / `--style` 参数 | 画面比例 | 渲染路线 |
+| :---: | :--- | :--- | :---: | :--- |
+| **M1** | 竖落手账留白流 | `vertical-cascade`（内置 5 套贴纸主题） | `9:16` | `graphic-25d`（`15/15` 门禁） |
+| **M2** | 横卷时间轴长卷 | `horizontal-runner` | `16:9` | `graphic-25d`（`14/14` 门禁） |
+| **M3** | 阶梯立面剧场 / 影箱 | `paper-diorama` · `luminous-glass` · `ink-musicbox` | `9:16` | `cycles-baked` / `procedural-v7` |
+| **M4** | 俯视圆台水境 / 星盘 | `rain-lotus-mirror` · `orbital-astrolabe` | `9:16` | `cycles-baked` |
+| **M5** | 开放式 3D 云海漫游 | `coaster-3d` | `9:16` | `procedural-v7` |
+| **M6** | 封闭式高速水晶长廊 | `cyber-pulse-highway` | `9:16` | `cinema-optical` |
+
+#### 3 首内置免版权示范曲（`demos/`）
+
+| Slug | 曲名 | 音频与歌词来源 | 默认主题 | 开源协议 |
+| :--- | :--- | :--- | :--- | :--- |
+| `summer-breeze` | Summer Breeze | 原创吉他＋卡林巴＋原创歌词（60s） | `botanical-summer` | CC0-1.0 / MIT |
+| `shuidiaogetou` | 水调歌头 | 原创五声古筝＋苏轼（1076）公版词作（62s） | `ink-porcelain` | CC0-1.0 / Public Domain |
+| `nocturne-etude` | Moonlit Etude | 原创 F 小调钢琴练习曲、纯器乐（70s） | `moonlit-nocturne` | CC0-1.0 / MIT |
+
+*(全部 3 首示范曲均可通过 `python3 pipeline/generate_demos.py` 确定性重新生成。)*
+
+</details>
 
 ---
 
-<a id="cli"></a>
+<a id="philosophy"></a>
 
-## 高频命令速查表
+## 设计理念
 
-| 你想做什么 | 直接运行这条命令 |
-| :--- | :--- |
-| **一键诊断本机环境**（Node / FFmpeg / Chrome / Python / Vault） | `npm run studio -- doctor` |
-| **查看全部内置风格 ID 与模式** | `npm run studio -- styles` |
-| **快速生成 8 帧 4×2 画面抽检拼图**（约 10 秒验构图） | `npm run studio -- shots summer-breeze --style paper-diorama` |
-| **运行 15 项物理踩点与 0 叠字门禁检查** | `npm run studio -- audit summer-breeze --mode vertical-cascade` |
-| **极速渲染 6 秒示范曲 60fps 试片** | `npm run studio -- render summer-breeze --style paper-diorama --start 15 --duration 6 --no-covers --out /tmp/demo_6s.mp4` |
-| **生成抖音 9:16 / 小红书 3:4 / B 站 16:9 三平台封面**（需 Tier 1） | `npm run studio -- covers /tmp/demo_6s.mp4 --song summer-breeze` |
-| **打包纯静态 GitHub Pages 站点**（约 11.8 MB，零 `node_modules`） | `npm run build:pages` |
-| **运行全套自动化回归测试**（物理/安全/多语种/CLI/Pages） | `npm test` |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/philosophy-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/philosophy-light.svg" />
+  <img src="./docs/assets/philosophy-light.svg" alt="Marble Music Studio 四条核心设计理念" width="100%" />
+</picture>
+
+1. **音符先行，逆向解物理**：常见音频可视化只是让图形随音量跳动，传统物理引擎丢球弹跳几秒就会偏离拍点。引擎先解析出每个音符与歌词的毫秒级时间点，再用牛顿运动学反推唯一的抛物线轨迹、撞击块角度与运镜曲线。
+2. **把视觉底线写成自动化门禁**：审美可以靠主观调整，但“不出事故”必须靠代码守住。开渲前自动执行 15 项构图与踩点审计，直接拦截歌词重叠、弹珠穿模、出画裁切与节奏漂移。
+3. **预烘焙 × 实时光学**：逐帧离线路径追踪渲染 60fps 视频动辄数小时，纯程序化 3D 又容易有塑料感。引擎用 Blender Cycles 在约 3 分钟内预烘焙 2K 双态实景舞台，再交由 Three.js 线性 HDR 管线做 60fps 实时光学与水面焦散合成。
+4. **开源引擎与私有曲库解耦**：公开仓库只保留引擎代码与 3 首免版权示范曲；个人与商业版权歌曲存放在仓库外部的独立目录中，引擎随时拉取更新，个人创作不污染 Git 历史。
 
 ---
 
 <a id="architecture"></a>
 
-## 工程架构与进阶指南
-
-<details>
-<summary><b>🏗️ 系统架构与 15 项自动化放行门禁（点击展开）</b></summary>
-
-<br />
+## 系统架构
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/architecture-dark.svg" />
@@ -221,55 +161,74 @@ npm run studio -- render my-song --style auto --auto-clip
   <img src="./docs/assets/architecture-light.svg" alt="Marble Music Studio 四层正交架构图" width="100%" />
 </picture>
 
-</details>
+核心物理求解器与渲染代码位于 `engine/`，采用原生 ESM 同时驱动浏览器工作台与离线渲染管线，确保实时预览与 60fps 导出成片保持帧级一致。
+
+---
+
+<a id="private-vault"></a>
+
+## 私有版权曲库（Private Vault）
+
+如果需要长期制作带版权的歌曲，或为单曲沉淀专属分镜与配色（`theme.json`），可将曲库目录建在开源仓库外部并关联至本地 `.env.local`（已被 `.gitignore` 忽略）：
+
+```bash
+# 1) 在仓库外部初始化私有曲库并关联
+npm run studio -- init ../marble-private-vault --link
+
+# 2) 导入本地音频或 MIDI（支持附带 LRC 歌词）
+npm run studio -- import ./my-song.mp3 --lrc ./my-song.lrc
+
+# 3) 按 slug 预览或导出（成片写入私有库 output/，开源仓保持干净）
+npm run studio -- preview my-song
+npm run studio -- render my-song --style auto --auto-clip
+```
+
+完整目录规范与单曲 `theme.json` 覆盖语法见 **[私有作品库指南](./docs/PRIVATE_VAULT_GUIDE.md)**。
+
+---
+
+<a id="cli"></a>
+
+## 常用命令与进阶配置
+
+| 用途 | 命令 |
+| :--- | :--- |
+| 检查本机环境（Node / FFmpeg / Chrome / Python / Vault） | `npm run studio -- doctor` |
+| 查看全部内置风格与模式 ID | `npm run studio -- styles` |
+| 生成 8 帧 4×2 构图抽检拼图（约 10 秒） | `npm run studio -- shots summer-breeze --style paper-diorama` |
+| 运行 15 项踩点与构图放行审计 | `npm run studio -- audit summer-breeze --mode vertical-cascade` |
+| 生成抖音 9:16 / 小红书 3:4 / B 站 16:9 封面（需 Python Tier 1） | `npm run studio -- covers ./output.mp4 --song summer-breeze` |
+| 打包纯静态 GitHub Pages 站点到 `dist/`（约 11.8 MB） | `npm run build:pages` |
+| 运行完整自动化回归测试 | `npm test` |
 
 <details>
-<summary><b>🐍 可选 Python 依赖分层（Core vs. AI）与跨平台 GPU 加速</b></summary>
+<summary><b>可选 Python 依赖分层（Tier 1 / Tier 2）与跨平台 GPU 加速</b></summary>
 
 <br />
 
-| 层级 | 安装方式 | 体积 | 解锁能力 |
+| 层级 | 安装命令 | 体积 | 扩展能力 |
 | :--- | :--- | :---: | :--- |
-| **Tier 0 · 零 Python** | `npm install` | 约 150 MB | 完整 Web 工作台、GitHub Pages、`preview` / `recommend` / `audit` / `import` / `render` |
-| **Tier 1 · Python Core** | `pip install -r pipeline/requirements-core.txt` | 约 100 MB（无 PyTorch） | 物理碰撞拟音合成（`synth_foley.py`）、三平台 PIL 封面生成（`generate_covers.py`）、示范曲复现 |
-| **Tier 2 · Python AI** | `pip install -r pipeline/requirements-ai.txt` ＋ `npm run setup:sofa` | 约 3 GB（CUDA / MPS / CPU） | Demucs 4 轨人声分离 ＋ SOFA 歌声逐字强制对齐（`npm run studio -- align`） |
+| **Tier 0 · 默认** | `npm install` | 约 150 MB | 浏览器工作台、GitHub Pages、`preview` / `recommend` / `audit` / `import` / `render` |
+| **Tier 1 · Python Core** | `pip install -r pipeline/requirements-core.txt` | 约 100 MB | 物理碰撞拟音（`synth_foley.py`）、三平台封面生成（`generate_covers.py`）、示范曲复现 |
+| **Tier 2 · Python AI** | `pip install -r pipeline/requirements-ai.txt` ＋ `npm run setup:sofa` | 约 3 GB | Demucs 4 轨人声分离 ＋ SOFA 歌声逐字强制对齐（`npm run studio -- align`） |
 
-- **全平台硬件自动探测**：PyTorch 自动按 `CUDA -> Apple MPS -> CPU` 降级；Blender Cycles 烘焙自动按 `OptiX -> CUDA -> HIP -> Metal -> oneAPI -> CPU` 降级（可通过 `CYCLES_BACKEND=AUTO` 指定）。
-
-</details>
-
-<details>
-<summary><b>☁️ 一键部署纯静态在线试玩版到 GitHub Pages</b></summary>
-
-<br />
-
-仓库自带零打包器静态构建脚本（`pipeline/build_pages.mjs`）与部署工作流（`.github/workflows/pages.yml`）：
-
-1. Fork 或推送本仓库至你的 GitHub。
-2. 打开 **Settings -> Pages -> Build and deployment -> Source**，选择 **GitHub Actions**。
-3. 推送至 `main` 或在 **Actions -> Deploy Live Web Studio to GitHub Pages** 手动触发一次，即可获得纯静态在线试玩页面（自动裁剪 Three.js 运行时与 Draco WASM，无 `node_modules`，原生兼容子路径）。
+PyTorch 自动按 `CUDA -> Apple MPS -> CPU` 选择设备；Blender Cycles 舞台烘焙自动按 `OptiX -> CUDA -> HIP -> Metal -> oneAPI -> CPU` 降级（可通过 `CYCLES_BACKEND=AUTO` 指定）。
 
 </details>
 
 <details>
-<summary><b>🧭 项目边界（Non-Goals）与开放契约适配</b></summary>
+<summary><b>GitHub Pages 部署、项目边界（Non-Goals）与开放契约</b></summary>
 
 <br />
 
-- **Non-Goals**：不做通用多轨非线性视频剪辑器（NLE）；不做多租户云端渲染 SaaS；绝不在公开仓夹带任何商业版权音轨、歌词或专有权重；核心主干不做逐帧离线 Cycles 路径追踪视频渲染（Cycles 严格用于 3 分钟级静态/双态舞台预烘焙，60fps 渲染统一走 Three.js 光学管线）。
-- **开放导演契约适配**：如需对接外部自动化分镜与 LookDev 编排工具，请参阅 **[开放契约适配指南](./docs/ENGINE_ADAPTER.md)** 与 `.mv-studio.yaml`。
+- **部署纯静态在线试玩版**：Fork 或推送仓库至 GitHub，在 **Settings -> Pages -> Source** 选择 **GitHub Actions**，推送 `main` 或手动触发 **Deploy Live Web Studio to GitHub Pages** 即可发布（由 `pipeline/build_pages.mjs` 自动裁剪 Three.js 运行时与 Draco WASM，无 `node_modules`）。
+- **项目边界（Non-Goals）**：不做通用多轨非线性视频剪辑器；不做多租户云端渲染 SaaS；公开仓库绝不夹带商业版权音轨、歌词或私有模型权重；核心主干不做逐帧离线 Cycles 路径追踪视频渲染。
+- **开放导演契约**：如需对接外部自动化分镜与审片编排工具，参见 **[开放契约适配指南](./docs/ENGINE_ADAPTER.md)** 与 `.mv-studio.yaml`。
 
 </details>
 
 ---
 
-## 社区治理、安全与开源协议
+**社区与协议** · 欢迎提交新贴纸主题、舞台渲染器或分词优化：[贡献指南](./CONTRIBUTING.md) · [行为准则](./CODE_OF_CONDUCT.md) · [安全政策](./SECURITY.md) · [更新日志](./CHANGELOG.md) · [第三方声明](./THIRD_PARTY_NOTICES.md)
 
-- **参与贡献**：欢迎提交新主题贴纸、新舞台渲染器或多语种分词优化，请参阅 [CONTRIBUTING.md](./CONTRIBUTING.md) 与 [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)。
-- **安全政策**：本地服务器默认仅监听 `127.0.0.1` 并内置穿越/点文件/符号链接拦截，漏洞请按 [SECURITY.md](./SECURITY.md) 私密上报。
-- **更新日志**：查看 [CHANGELOG.md](./CHANGELOG.md)。
-- **开源协议**：
-  - **源代码（`bin/`、`engine/`、`pipeline/`、`web/`、`docs/`）**：[MIT License](./LICENSE)
-  - **预烘焙 3D 资产（`assets/baked/`）**：CC-BY-4.0
-  - **内置免版权示范曲（`demos/`）**：CC0-1.0 / Public Domain
-  - **第三方声明**：[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)
+源代码采用 [MIT License](./LICENSE) · 预烘焙 3D 资产（`assets/baked/`）采用 CC-BY-4.0 · 内置示范曲（`demos/`）采用 CC0-1.0 / Public Domain。
