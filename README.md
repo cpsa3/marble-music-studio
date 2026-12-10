@@ -13,6 +13,7 @@
 </p>
 
 <p>
+  <a href="#demos">有声演示</a> ·
   <a href="#quick-start">快速开始</a> ·
   <a href="#gallery">更多舞台与工作台</a> ·
   <a href="#philosophy">设计理念</a> ·
@@ -43,6 +44,35 @@
 <div align="center">
   <sub>以上三段动图均由引擎直出，未经后期剪辑</sub>
 </div>
+
+---
+
+<a id="demos"></a>
+
+## 有声实机演示（点击播放器右下角开启声音）
+
+<details open name="marble-demos">
+<summary><b>1 / 3 · 江南雨荷暗镜水池（45s 完整有声 · 默认展开）</b></summary>
+
+https://github.com/user-attachments/assets/868e8a2b-1c1d-4706-bac2-aa14d1f294d3
+
+</details>
+
+<details name="marble-demos">
+<summary><b>2 / 3 · 2.5D 竖屏手账留白流（40s 完整有声 · 点击切换）</b></summary>
+
+https://github.com/user-attachments/assets/d50d98aa-be99-4d90-8d7d-46aab17a6636
+
+</details>
+
+<details name="marble-demos">
+<summary><b>3 / 3 · 暗夜水晶碎裂长廊（45s 完整有声 · 点击切换）</b></summary>
+
+https://github.com/user-attachments/assets/8c7b0349-8610-4c62-b9e0-5bd2ce65c143
+
+</details>
+
+<sub>注：以上三段有声视频仅作技术演示，音乐版权归原著作权人所有；本开源仓库本身仅内置 3 首免版权示范曲。</sub>
 
 ---
 

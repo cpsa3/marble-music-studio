@@ -13,6 +13,7 @@
 </p>
 
 <p>
+  <a href="#demos">Audio Demos</a> ·
   <a href="#quick-start">Quickstart</a> ·
   <a href="#gallery">More Stages &amp; Studio</a> ·
   <a href="#philosophy">Philosophy</a> ·
@@ -43,6 +44,35 @@
 <div align="center">
   <sub>All three animated previews above are rendered directly by the engine with zero post-production</sub>
 </div>
+
+---
+
+<a id="demos"></a>
+
+## Audio-Synced Live Demos (Click Unmute in Player)
+
+<details open name="marble-demos">
+<summary><b>1 / 3 · Rain Lotus Water Mirror (45s with Audio · Open by Default)</b></summary>
+
+https://github.com/user-attachments/assets/868e8a2b-1c1d-4706-bac2-aa14d1f294d3
+
+</details>
+
+<details name="marble-demos">
+<summary><b>2 / 3 · 2.5D Vertical Hand-Journal (40s with Audio · Click to Switch)</b></summary>
+
+https://github.com/user-attachments/assets/d50d98aa-be99-4d90-8d7d-46aab17a6636
+
+</details>
+
+<details name="marble-demos">
+<summary><b>3 / 3 · Optical Crystal Corridor (45s with Audio · Click to Switch)</b></summary>
+
+https://github.com/user-attachments/assets/8c7b0349-8610-4c62-b9e0-5bd2ce65c143
+
+</details>
+
+<sub>Note: The three audio-synced videos above are for technical demonstration only; all music copyrights belong to their respective owners. This public repository ships only 3 copyright-free built-in demos.</sub>
 
 ---
 
