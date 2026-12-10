@@ -33,7 +33,7 @@ Initial public open-source release on a clean, copyright-free Git history.
 - **Zero-Bundler GitHub Pages Packager, 3-OS CI & Community Governance**:
   - `npm run build:pages` (`pipeline/build_pages.mjs`) packages a ~11.8 MB subpath-safe static Web Studio bundle (`dist/`) with auto-traced Three.js ESM + Draco WASM and pre-generated `api/catalog.json` (zero `node_modules`).
   - 3-OS GitHub Actions CI (`.github/workflows/ci.yml`: Ubuntu Node 20/22, macOS Node 20, Windows Node 20, plus Ubuntu Python Core PIL/SciPy job) and automated GitHub Pages deployment (`.github/workflows/pages.yml`).
-  - Bilingual `README.md` / `README_CN.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, Issue/PR templates, `LICENSE` (MIT), and `THIRD_PARTY_NOTICES.md`.
+  - Bilingual `README.md` (Chinese-first) / `README.en.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, Issue/PR templates, `LICENSE` (MIT), and `THIRD_PARTY_NOTICES.md`.
 
 ### Security
 - Loopback-only (`127.0.0.1`) local Studio HTTP server with dotfile blocking, traversal & Windows backslash blocking, NUL-byte filtering, and symlink/junction escape prevention.

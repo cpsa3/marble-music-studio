@@ -971,7 +971,7 @@ try {
     'LICENSE',
     'THIRD_PARTY_NOTICES.md',
     'README.md',
-    'README_CN.md',
+    'README.en.md',
     'CONTRIBUTING.md',
     'CODE_OF_CONDUCT.md',
     'SECURITY.md',
@@ -1011,14 +1011,18 @@ try {
     `Unexpected entries in demos/: ${JSON.stringify(demoEntries)}`
   );
   assert(!fs.existsSync(path.join(ROOT, 'songs')), 'Public OSS repository must not contain a root songs/ directory');
-  // Verify relative local markdown links inside README.md, README_CN.md & CONTRIBUTING.md exist on disk
-  for (const docRel of ['README.md', 'README_CN.md', 'CONTRIBUTING.md']) {
+  // Verify relative local markdown links & <img src="./..."> inside README.md, README.en.md & CONTRIBUTING.md exist on disk
+  for (const docRel of ['README.md', 'README.en.md', 'CONTRIBUTING.md']) {
     const docTxt = fs.readFileSync(path.join(ROOT, docRel), 'utf8');
     for (const m of docTxt.matchAll(/\]\((\.?\/?[^)#:\s]+)\)/g)) {
       const target = m[1];
       if (/^https?:\/\//i.test(target)) continue;
       const resolved = path.resolve(ROOT, target);
       assert(fs.existsSync(resolved), `Broken relative link "${target}" in ${docRel}`);
+    }
+    for (const m of docTxt.matchAll(/src="(\.\/[^"]+)"/g)) {
+      const resolved = path.resolve(ROOT, m[1]);
+      assert(fs.existsSync(resolved), `Broken image src "${m[1]}" in ${docRel}`);
     }
   }
   const ciYml = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');

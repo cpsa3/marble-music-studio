@@ -1032,7 +1032,7 @@ body.is-render-mode #marble-canvas {
   height: var(--stage-h);
 }
 
-body.is-landscape-stage .phone-stage-wrapper {
+body.is-landscape-stage:not(.is-render-mode) .phone-stage-wrapper {
   max-width: 960px;
 }
 
