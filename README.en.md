@@ -14,17 +14,34 @@
 
 <p>
   <a href="#quick-start">Quickstart</a> ·
-  <a href="#gallery">Gallery</a> ·
+  <a href="#gallery">More Stages &amp; Studio</a> ·
   <a href="#philosophy">Philosophy</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#private-vault">Private Vault</a> ·
   <a href="#cli">CLI Reference</a>
 </p>
 
-<img src="./docs/assets/demo-hero.webp" alt="Marble Music Studio live renders: 2.5D Vertical Hand-Journal, Optical Crystal Corridor, Rain Lotus Water Mirror" width="800" />
-<br />
-<sub>Live engine renders — Left: 2.5D Vertical Hand-Journal · Center: Optical Crystal Corridor · Right: Rain Lotus Water Mirror</sub>
+</div>
 
+<table>
+  <tr>
+    <td align="center" width="33.3%">
+      <img src="./docs/assets/demo-style-journal.webp" alt="2.5D Vertical Hand-Journal animated preview" /><br />
+      <sub><b>2.5D Vertical Hand-Journal</b><br />9:16 vertical · 5 sticker palettes, die-cut props &amp; word-level karaoke</sub>
+    </td>
+    <td align="center" width="33.3%">
+      <img src="./docs/assets/demo-style-crystal.webp" alt="Optical Crystal Corridor animated preview" /><br />
+      <sub><b>Optical Crystal Corridor</b><br />Three.js linear HDR crystal shatter, wet obsidian SSR &amp; finale glass curtain</sub>
+    </td>
+    <td align="center" width="33.3%">
+      <img src="./docs/assets/demo-style-lotus.webp" alt="Rain Lotus Water Mirror animated preview" /><br />
+      <sub><b>Rain Lotus Water Mirror</b><br />Cycles 2K dual-state pond, golden mandala chord arcs &amp; live GPU caustics</sub>
+    </td>
+  </tr>
+</table>
+
+<div align="center">
+  <sub>All three animated previews above are rendered directly by the engine with zero post-production</sub>
 </div>
 
 ---
@@ -62,26 +79,9 @@ npm run studio -- render ./song.mp3 --lrc ./song.lrc \
 
 <a id="gallery"></a>
 
-## Gallery & Studio
+## More Stages & Studio
 
-Every clip and frame below is rendered directly by the engine with no post-production:
-
-<table>
-  <tr>
-    <td align="center" width="33.3%">
-      <img src="./docs/assets/demo-style-journal.webp" alt="2.5D Vertical Hand-Journal animated preview" /><br />
-      <sub><b>2.5D Vertical Hand-Journal</b><br />9:16 vertical · 5 sticker palettes, die-cut props &amp; word-level karaoke</sub>
-    </td>
-    <td align="center" width="33.3%">
-      <img src="./docs/assets/demo-style-crystal.webp" alt="Optical Crystal Corridor animated preview" /><br />
-      <sub><b>Optical Crystal Corridor</b><br />Three.js linear HDR crystal shatter, wet obsidian SSR &amp; finale glass curtain</sub>
-    </td>
-    <td align="center" width="33.3%">
-      <img src="./docs/assets/demo-style-lotus.webp" alt="Rain Lotus Water Mirror animated preview" /><br />
-      <sub><b>Rain Lotus Water Mirror</b><br />Cycles 2K dual-state pond, golden mandala chord arcs &amp; live GPU caustics</sub>
-    </td>
-  </tr>
-</table>
+Beyond the three vertical flagship styles above, the engine also ships orbital, widescreen 16:9, and live browser studio views:
 
 <table>
   <tr>

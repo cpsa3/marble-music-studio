@@ -14,17 +14,34 @@
 
 <p>
   <a href="#quick-start">快速开始</a> ·
-  <a href="#gallery">效果画廊</a> ·
+  <a href="#gallery">更多舞台与工作台</a> ·
   <a href="#philosophy">设计理念</a> ·
   <a href="#architecture">系统架构</a> ·
   <a href="#private-vault">私有曲库</a> ·
   <a href="#cli">命令速查</a>
 </p>
 
-<img src="./docs/assets/demo-hero.webp" alt="Marble Music Studio 引擎实机动态预览：2.5D 竖屏手账、暗夜水晶碎裂长廊、江南雨荷暗镜水池" width="800" />
-<br />
-<sub>引擎实机渲染动图 — 左：2.5D 竖屏手账 · 中：暗夜水晶碎裂长廊 · 右：江南雨荷暗镜水池</sub>
+</div>
 
+<table>
+  <tr>
+    <td align="center" width="33.3%">
+      <img src="./docs/assets/demo-style-journal.webp" alt="2.5D 竖屏手账留白流动图" /><br />
+      <sub><b>2.5D 竖屏手账留白流</b><br />9:16 竖屏 · 5 套配色、白边贴纸与逐字卡拉 OK</sub>
+    </td>
+    <td align="center" width="33.3%">
+      <img src="./docs/assets/demo-style-crystal.webp" alt="暗夜水晶碎裂长廊动图" /><br />
+      <sub><b>暗夜水晶碎裂长廊</b><br />Three.js 线性 HDR 碎晶色散、黑曜石倒影与幕墙撞碎</sub>
+    </td>
+    <td align="center" width="33.3%">
+      <img src="./docs/assets/demo-style-lotus.webp" alt="江南雨荷暗镜水池动图" /><br />
+      <sub><b>江南雨荷暗镜水池</b><br />Cycles 2K 双态实景荷塘、金灯和弦光轨与实时水波焦散</sub>
+    </td>
+  </tr>
+</table>
+
+<div align="center">
+  <sub>以上三段动图均由引擎直出，未经后期剪辑</sub>
 </div>
 
 ---
@@ -62,26 +79,9 @@ npm run studio -- render ./song.mp3 --lrc ./song.lrc \
 
 <a id="gallery"></a>
 
-## 效果画廊与工作台
+## 更多舞台与工作台
 
-以下画面全部由引擎直出，未经后期剪辑：
-
-<table>
-  <tr>
-    <td align="center" width="33.3%">
-      <img src="./docs/assets/demo-style-journal.webp" alt="2.5D 竖屏手账留白流动图" /><br />
-      <sub><b>2.5D 竖屏手账留白流</b><br />9:16 竖屏 · 5 套配色主题、白边贴纸与逐字卡拉 OK</sub>
-    </td>
-    <td align="center" width="33.3%">
-      <img src="./docs/assets/demo-style-crystal.webp" alt="暗夜水晶碎裂长廊动图" /><br />
-      <sub><b>暗夜水晶碎裂长廊</b><br />Three.js 线性 HDR 碎晶色散、湿黑曜石倒影与高潮幕墙撞碎</sub>
-    </td>
-    <td align="center" width="33.3%">
-      <img src="./docs/assets/demo-style-lotus.webp" alt="江南雨荷暗镜水池动图" /><br />
-      <sub><b>江南雨荷暗镜水池</b><br />Cycles 2K 双态实景荷塘、金灯和弦光轨与实时水波焦散</sub>
-    </td>
-  </tr>
-</table>
+除首屏 3 种竖屏风格外，引擎还内置俯视星盘、16:9 横屏长卷等舞台及零构建浏览器实时工作台：
 
 <table>
   <tr>
