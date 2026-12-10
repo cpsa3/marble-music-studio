@@ -1,0 +1,30 @@
+name: Feature / Stage / Theme Request
+description: Propose a new 3D stage, M1/M2 theme pack, language tokenizer improvement, or CLI feature
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Feature Area
+      options:
+        - New 3D Stage / Renderer
+        - New Visual Theme / Stickers
+        - Multilingual Lyrics & Alignment
+        - Unified CLI & Importer
+        - Offline Rendering / Foley / Covers
+        - Documentation / Examples
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use Case & Motivation
+      description: What creative or developer workflow does this unlock?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design
+      description: Sketch the CLI flags, visual craft, or API contract you envision.

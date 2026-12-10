@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>弹珠乐谱手账 · V8 风格宇宙 &amp; 意境智能推荐工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232f6ee5'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%23ffffff' fill-opacity='0.85'/%3E%3C/svg%3E" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../node_modules/three/build/three.module.js",
+        "three/addons/": "../node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left: 9:16 Phone Stage -->
+    <main class="stage-column" aria-label="竖屏动画预览舞台">
+      <div class="stage-header">
+        <div class="brand-badge">
+          <span class="marble-dot" aria-hidden="true"></span>
+          <span>弹珠乐谱手账 · V8 风格宇宙</span>
+        </div>
+        <div class="stage-meta">
+          <span id="meta-song-pill" class="pill pill-accent">Summer Breeze · Demo</span>
+          <span id="meta-stats-pill" class="pill">等待分析…</span>
+        </div>
+      </div>
+
+      <div class="phone-stage-wrapper" id="stage-container">
+        <div class="phone-frame">
+          <canvas
+            id="marble-canvas"
+            width="1080"
+            height="1920"
+            aria-label="9:16 竖屏弹珠音乐踩点动画画布"
+          ></canvas>
+
+          <!-- Floating Recording Indicator -->
+          <div id="recording-badge" class="recording-badge" hidden role="status" aria-live="polite">
+            <span class="rec-dot" aria-hidden="true"></span>
+            <span id="recording-status-text">正在录制 1080×1920 视频…</span>
+          </div>
+
+          <!-- Center Play Overlay (shown before first play / when paused) -->
+          <button
+            id="canvas-play-overlay"
+            type="button"
+            class="canvas-play-overlay"
+            aria-label="播放或暂停动画"
+          >
+            <span class="play-ring">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+            </span>
+            <span class="overlay-hint" id="overlay-hint-text">点击播放示范曲弹珠动画</span>
+          </button>
+        </div>
+
+        <!-- Transport Bar -->
+        <div class="transport-bar" aria-label="播放控制栏">
+          <button id="btn-play" type="button" class="icon-btn primary-btn" aria-label="播放 / 暂停">
+            <svg id="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v14l11-7-11-7z" />
+            </svg>
+            <svg id="icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" hidden>
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+            </svg>
+            <span id="btn-play-label">播放</span>
+          </button>
+
+          <button id="btn-restart" type="button" class="icon-btn" title="从头播放" aria-label="从头播放">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+
+          <div class="scrubber-wrap">
+            <label for="timeline-slider" class="sr-only">播放进度</label>
+            <input
+              type="range"
+              id="timeline-slider"
+              class="styled-slider"
+              min="0"
+              max="100"
+              step="0.05"
+              value="0"
+              aria-valuetext="00:00"
+            />
+            <div class="time-readout">
+              <span id="time-current">00:00</span>
+              <span id="chapter-live-label" class="chapter-live-label">序章 · 夏日风铃与五线谱</span>
+              <span id="time-total">00:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chapter Quick-Jump Pills -->
+        <div id="chapter-pills-bar" class="chapter-pills-bar" aria-label="章节快速跳转"></div>
+      </div>
+    </main>
+
+    <!-- Right: Interactive Studio Controls -->
+    <aside class="control-column" aria-label="创作控制台">
+      <header class="panel-intro">
+        <h1>任意歌曲 · 弹珠解压动画</h1>
+        <p>上传任意本地歌曲（MP3 / WAV / M4A）与可选 LRC 歌词，浏览器自动解析音乐节拍、逆向反推零失误弹跳轨道，实时预览并导出竖屏视频。</p>
+      </header>
+
+      <!-- Section 1: Song & Lyrics Input -->
+      <section class="card" aria-labelledby="sec-audio-title">
+        <div class="card-head">
+          <h2 id="sec-audio-title">1. 选择或上传歌曲</h2>
+          <div class="head-actions">
+            <select id="song-selector" class="chip-btn" aria-label="切换本地歌曲库" title="切换内置免版权示范曲或本地私有曲库">
+              <option value="summer-breeze">Summer Breeze · Demo</option>
+            </select>
+            <button id="btn-load-demo" type="button" class="chip-btn">重新加载</button>
+          </div>
+        </div>
+
+        <label class="dropzone" id="audio-dropzone" for="audio-file-input">
+          <input
+            id="audio-file-input"
+            type="file"
+            accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac"
+            class="sr-only"
+          />
+          <span class="dropzone-icon" aria-hidden="true">🎵</span>
+          <span class="dropzone-title" id="audio-file-label">拖拽或点击上传任意歌曲（MP3 / WAV / M4A）</span>
+          <span class="dropzone-sub">拖入任意本地音频（MP3 / WAV / M4A / OGG）与可选 .lrc / .mid，浏览器纯本地解析不上传</span>
+        </label>
+
+        <div class="field-row two-col">
+          <div class="field">
+            <label for="song-title-input">封面标题</label>
+            <input id="song-title-input" type="text" value="Summer Breeze" maxlength="24" placeholder="输入歌名" />
+          </div>
+          <div class="field">
+            <label for="song-artist-input">歌手 / 副标题</label>
+            <input id="song-artist-input" type="text" value="Marble Studio Original Demo" maxlength="28" placeholder="输入歌手名" />
+          </div>
+        </div>
+
+        <details class="lyrics-details">
+          <summary>
+            <span>内嵌手账歌词（支持 LRC 时间轴 / 拖拽 .lrc）</span>
+            <span class="summary-badge" id="lyrics-count-badge">0 句</span>
+          </summary>
+          <div class="lyrics-body">
+            <div class="lyrics-actions">
+              <label class="mini-upload-btn" for="lrc-file-input">
+                <input id="lrc-file-input" type="file" accept=".lrc,.txt" class="sr-only" />
+                导入 .lrc 文件
+              </label>
+              <button id="btn-apply-lyrics" type="button" class="mini-action-btn">应用歌词到轨道</button>
+            </div>
+            <label for="lyrics-textarea" class="sr-only">LRC 歌词文本框</label>
+            <textarea
+              id="lyrics-textarea"
+              rows="6"
+              spellcheck="false"
+              placeholder="[00:05.20] 盛夏微风 拂过窗台屋檐&#10;[00:10.40] 蝉鸣轻落 像翻开旧日手账"
+            ></textarea>
+          </div>
+        </details>
+      </section>
+
+      <!-- Section 2: V8 AI Mood Style Recommender & Style Universe -->
+      <section class="card style-universe-card" aria-labelledby="sec-style-title">
+        <div class="card-head">
+          <h2 id="sec-style-title">2. 歌曲意境推荐 &amp; 风格宇宙</h2>
+          <button id="btn-auto-style" type="button" class="chip-btn chip-accent" title="按当前歌曲旋律与歌词意境自动切换最佳风格">
+            ✨ 自动匹配最佳
+          </button>
+        </div>
+
+        <div id="style-dna-tags" class="style-dna-tags" aria-live="polite">
+          <span class="dna-pill">正在解析声学与歌词意象…</span>
+        </div>
+
+        <div id="style-recommend-list" class="style-recommend-list" role="list" aria-label="AI 推荐 Top-3 风格"></div>
+
+        <div class="style-gallery-head">
+          <span>全部内置风格（2.5D 手账 / 3D 舞台实时切换）</span>
+          <span id="active-style-badge" class="summary-badge">S4 立体纸雕</span>
+        </div>
+        <div id="style-gallery-grid" class="style-gallery-grid" role="group" aria-label="全部视觉风格画廊"></div>
+      </section>
+
+      <!-- Section 2b: Classic Palette Chapters (for Classic V5/V6 modes) -->
+      <section class="card" aria-labelledby="sec-theme-title">
+        <details class="lyrics-details">
+          <summary>
+            <span id="sec-theme-title">经典手账配色章节（M1 / M2 模式生效）</span>
+            <span class="summary-badge">5 套通用主题</span>
+          </summary>
+          <div class="theme-grid" style="margin-top:10px" role="radiogroup" aria-label="选择视觉主题">
+          <label class="theme-card">
+            <input type="radio" name="theme" value="botanical-summer" checked />
+            <span class="theme-card-inner">
+              <span class="swatch-strip" aria-hidden="true">
+                <i style="background:#f6f0df"></i>
+                <i style="background:#d9e5f0"></i>
+                <i style="background:#f7e2d4"></i>
+                <i style="background:#f7e4ea"></i>
+              </span>
+              <strong>盛夏手账 · Botanical</strong>
+              <small>琴键 → 手鼓 → 雨云彩伞 → 麦浪小黄花</small>
+            </span>
+          </label>
+
+          <label class="theme-card">
+            <input type="radio" name="theme" value="moonlit-nocturne" />
+            <span class="theme-card-inner">
+              <span class="swatch-strip" aria-hidden="true">
+                <i style="background:#f1ede5"></i>
+                <i style="background:#dae1ed"></i>
+                <i style="background:#dbe3f1"></i>
+                <i style="background:#ede7e9"></i>
+              </span>
+              <strong>月光琴键 · Nocturne</strong>
+              <small>3D 古典琴键 → 缎面雨伞 → 新月 → 蜡封玫瑰</small>
+            </span>
+          </label>
+
+          <label class="theme-card">
+            <input type="radio" name="theme" value="ink-porcelain" />
+            <span class="theme-card-inner">
+              <span class="swatch-strip" aria-hidden="true">
+                <i style="background:#f4f1e8"></i>
+                <i style="background:#d6e4ea"></i>
+                <i style="background:#f7efed"></i>
+                <i style="background:#d5e3de"></i>
+              </span>
+              <strong>釉面山水 · Porcelain</strong>
+              <small>青花瓷盘 → 油纸伞 → 锦鲤碗 → 朱砂落款</small>
+            </span>
+          </label>
+
+          <label class="theme-card">
+            <input type="radio" name="theme" value="sunny-campus" />
+            <span class="theme-card-inner">
+              <span class="swatch-strip" aria-hidden="true">
+                <i style="background:#f5f1e4"></i>
+                <i style="background:#f8f2d8"></i>
+                <i style="background:#d4dde8"></i>
+                <i style="background:#f5e6eb"></i>
+              </span>
+              <strong>晴空笔记 · Sunny</strong>
+              <small>琴键 → 小鼓 → 小黄花 → 雨伞 → 爱心</small>
+            </span>
+          </label>
+
+          <label class="theme-card">
+            <input type="radio" name="theme" value="starlight-candy" />
+            <span class="theme-card-inner">
+              <span class="swatch-strip" aria-hidden="true">
+                <i style="background:#eef4fb"></i>
+                <i style="background:#e9e6fa"></i>
+                <i style="background:#dff2ee"></i>
+                <i style="background:#fce9f1"></i>
+              </span>
+              <strong>梦幻糖果 · Starlight</strong>
+              <small>马卡龙琴键 → 鼓点 → 云朵 → 糖果爱心</small>
+            </span>
+          </label>
+        </div>
+        </details>
+      </section>
+
+      <!-- Section 3: Algorithm Tuning -->
+      <section class="card" aria-labelledby="sec-algo-title">
+        <div class="card-head">
+          <h2 id="sec-algo-title">3. 逐音主旋律 / 踩点引擎</h2>
+          <div class="head-actions">
+            <label class="chip-btn" for="midi-file-input" title="导入任意 .mid 或 .chart.json 驱动逐音符踩点">
+              <input id="midi-file-input" type="file" accept=".mid,.midi,.json" class="sr-only" />
+              导入 .mid
+            </label>
+            <button id="btn-replan" type="button" class="chip-btn">重排</button>
+          </div>
+        </div>
+
+        <div id="chart-source-banner" class="chart-source-banner" hidden>
+          <span class="chart-badge-dot" aria-hidden="true"></span>
+          <span id="chart-source-text">AI 分轨主旋律谱面已加载</span>
+        </div>
+
+        <div class="mode-seg four-col" role="radiogroup" aria-label="踩点轨选择">
+          <label class="mode-pill">
+            <input type="radio" name="rhythm-mode" value="ai_vocal" checked />
+            <span>🎤 人声逐字</span>
+          </label>
+          <label class="mode-pill">
+            <input type="radio" name="rhythm-mode" value="ai_hybrid" />
+            <span>✨ 旋律+原鼓</span>
+          </label>
+          <label class="mode-pill">
+            <input type="radio" name="rhythm-mode" value="ai_drums" />
+            <span>🥁 纯净原鼓</span>
+          </label>
+          <label class="mode-pill">
+            <input type="radio" name="rhythm-mode" value="groove" />
+            <span>⏱ 节拍网格</span>
+          </label>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="sensitivity-slider">音符细节密度（主旋律过滤 / 切分密度）</label>
+            <output id="sensitivity-value" for="sensitivity-slider">适中 (0.55)</output>
+          </div>
+          <input
+            type="range"
+            id="sensitivity-slider"
+            class="styled-slider"
+            min="0.2"
+            max="0.9"
+            step="0.05"
+            value="0.55"
+          />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="sync-offset-slider">音画同步校准（蓝牙耳机可向右调 +）</label>
+            <output id="sync-offset-value" for="sync-offset-slider">0 ms</output>
+          </div>
+          <input
+            type="range"
+            id="sync-offset-slider"
+            class="styled-slider"
+            min="-150"
+            max="150"
+            step="5"
+            value="0"
+          />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="mingap-slider">最小连跳间隔（越小越贴近逐字连唱）</label>
+            <output id="mingap-value" for="mingap-slider">0.16 秒</output>
+          </div>
+          <input
+            type="range"
+            id="mingap-slider"
+            class="styled-slider"
+            min="0.13"
+            max="0.42"
+            step="0.01"
+            value="0.16"
+          />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="gravity-slider">弹跳活力（重力加速度）</label>
+            <output id="gravity-value" for="gravity-slider">2600 px/s²</output>
+          </div>
+          <input
+            type="range"
+            id="gravity-slider"
+            class="styled-slider"
+            min="1500"
+            max="3600"
+            step="100"
+            value="2600"
+          />
+        </div>
+
+        <div class="toggle-row">
+          <label class="checkbox-label" for="toggle-click-sfx">
+            <input type="checkbox" id="toggle-click-sfx" />
+            <span>开启主旋律钢琴校验声</span>
+          </label>
+          <label class="checkbox-label" for="toggle-stickers">
+            <input type="checkbox" id="toggle-stickers" checked />
+            <span>白边手账贴纸</span>
+          </label>
+          <label class="checkbox-label" for="toggle-lyrics">
+            <input type="checkbox" id="toggle-lyrics" checked />
+            <span>荧光笔歌词</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Section 4: Export Video -->
+      <section class="card export-card" aria-labelledby="sec-export-title">
+        <div class="card-head">
+          <h2 id="sec-export-title">4. 导出竖屏成片</h2>
+          <span class="hint-text">1080×1920 · 60fps 含原声</span>
+        </div>
+
+        <div class="export-actions">
+          <button id="btn-export-video" type="button" class="export-btn">
+            <span aria-hidden="true">🎬</span>
+            <span id="btn-export-label">从头录制完整视频</span>
+          </button>
+          <button id="btn-export-clip" type="button" class="secondary-btn" title="从当前进度位置录制 30 秒竖屏高潮片段">
+            录 30s 片段
+          </button>
+          <button id="btn-snapshot" type="button" class="secondary-btn" title="保存当前高清画面 PNG">
+            截图
+          </button>
+        </div>
+        <p class="export-note" id="export-note">
+          支持浏览器原生 <code>MediaRecorder</code> 实时录制，或运行 <code>npm run render:clip</code> / <code>npm run render:full</code> 离线零丢帧导出 <code>1080×1920 · 60fps</code> 影院级 H.264 MP4。
+        </p>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./studio.js"></script>
+</body>
+</html>

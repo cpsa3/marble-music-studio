@@ -1,0 +1,27 @@
+# Local environment & private vault pointer (NEVER commit!)
+.env
+.env.local
+.env.*.local
+
+# Dependencies & virtual environments
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Heavy model weights, reproducible caches & redundant baked inspection JPGs (runtime loads .glb + .webp)
+models/
+.cache/
+assets/baked/**/*.jpg
+
+# Rendered videos, static site build, covers & local private songs (copyright-free built-in demos live in demos/)
+dist/
+output/
+songs/
+
+# OS / Editor files
+.DS_Store
+*.log
+.idea/
+.vscode/
+*.iml

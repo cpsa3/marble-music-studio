@@ -1,0 +1,26 @@
+{
+  "defaultSong": "summer-breeze",
+  "songs": [
+    {
+      "slug": "summer-breeze",
+      "title": "Summer Breeze",
+      "artist": "Marble Studio Original",
+      "themeId": "botanical-summer",
+      "license": "CC0-1.0 / MIT"
+    },
+    {
+      "slug": "shuidiaogetou",
+      "title": "水调歌头",
+      "artist": "苏轼（公版） · 原创古筝编曲",
+      "themeId": "ink-porcelain",
+      "license": "CC0-1.0 / Public Domain"
+    },
+    {
+      "slug": "nocturne-etude",
+      "title": "Moonlit Etude",
+      "artist": "Marble Studio Original (Instrumental)",
+      "themeId": "moonlit-nocturne",
+      "license": "CC0-1.0 / MIT"
+    }
+  ]
+}

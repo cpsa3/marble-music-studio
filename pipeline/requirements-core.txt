@@ -1,0 +1,7 @@
+# Lightweight core Python utilities (zero PyTorch required):
+# ASMR Foley synthesis (`synth_foley.py`), multi-platform covers (`generate_covers.py`),
+# built-in demo generation (`generate_demos.py`), and post-render pixel QA (`audit_video_frames.py`).
+numpy>=1.26,<3.0
+scipy>=1.11,<2.0
+Pillow>=10.0,<12.0
+mido>=1.3,<2.0

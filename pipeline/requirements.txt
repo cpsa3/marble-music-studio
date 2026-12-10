@@ -1,0 +1,3 @@
+# Compatibility umbrella — installs both lightweight core utilities and optional AI backends.
+# For zero-PyTorch cover/Foley/QA installs, use: `pip install -r pipeline/requirements-core.txt`
+-r requirements-ai.txt

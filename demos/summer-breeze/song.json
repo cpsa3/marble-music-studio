@@ -1,0 +1,21 @@
+{
+  "slug": "summer-breeze",
+  "title": "Summer Breeze",
+  "artist": "Marble Studio Original",
+  "license": "CC0-1.0 / MIT",
+  "themeId": "botanical-summer",
+  "coverTheme": "botanical-summer",
+  "sealChar": "夏",
+  "gravity": 2550,
+  "seed": 202607,
+  "sensitivity": 0.88,
+  "minGap": 0.14,
+  "audioFile": "audio.mp3",
+  "lyricsFile": "lyrics.lrc",
+  "chartFile": "chart.json",
+  "midiFile": "melody.mid",
+  "highlight": {
+    "start": 18.0,
+    "duration": 38.0
+  }
+}

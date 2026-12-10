@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cross-platform:
+    name: ${{ matrix.os }} · Node ${{ matrix.node-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node-version: ['20']
+        include:
+          - os: ubuntu-latest
+            node-version: '22'
+    env:
+      MARBLE_VAULT_DIR: ''
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Setup Python 3.11 (stdlib & syntax gates)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Run full OSS release-gate & CLI test suite
+        run: npm test
+
+      - name: Verify CLI doctor report
+        run: node bin/marble-studio.mjs doctor --json
+
+      - name: Build static GitHub Pages bundle
+        run: npm run build:pages
+
+      - name: Ensure working tree stayed clean (no __pycache__ or build leaks)
+        shell: bash
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "Dirty working tree after tests/build:"
+            git status --short
+            exit 1
+          fi
+
+  python-core-pil:
+    name: Ubuntu · Python Core (NumPy / SciPy / Pillow)
+    runs-on: ubuntu-latest
+    env:
+      MARBLE_VAULT_DIR: ''
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: pipeline/requirements-core.txt
+
+      - name: Install Node & Python Core dependencies (zero PyTorch)
+        run: |
+          npm ci
+          python3 -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r pipeline/requirements-core.txt
+
+      - name: Run OSS tests with live PIL cover & Python Core verification
+        run: npm test
+
+      - name: Confirm Python Core readiness & clean working tree
+        shell: bash
+        run: |
+          node --input-type=module -e "
+            import { execFileSync } from 'node:child_process';
+            const out = JSON.parse(execFileSync(process.execPath, ['bin/marble-studio.mjs', 'doctor', '--json'], { encoding: 'utf8' }));
+            if (!out.python?.tier1Core) {
+              console.error('Expected python.tier1Core=true, got:', out.python);
+              process.exit(1);
+            }
+          "
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "Dirty working tree after Python Core tests:"
+            git status --short
+            exit 1
+          fi

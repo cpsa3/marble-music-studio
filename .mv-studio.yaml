@@ -1,0 +1,29 @@
+adapter_version: "1.0"
+engine_name: "marble-music-studio"
+engine_type: "realtime-3d-webgl-cycles-hybrid"
+
+workspace:
+  # Default OSS copyright-free demos path. For private/copyrighted songs in a
+  # mounted Private Creator Vault, set MARBLE_VAULT_DIR and point {work_dir}
+  # to "$MARBLE_VAULT_DIR/songs/{slug}/production".
+  work_dir_template: "demos/{slug}/production"
+  source_audio_glob: "demos/{slug}/*.{mp3,wav,flac,m4a}"
+  source_lrc_glob: "demos/{slug}/*.lrc"
+
+capabilities:
+  has_audio_alignment: true
+  has_offline_beauty_probe: true
+  has_6s_preview_render: true
+  has_technical_qa: true
+  has_cover_generator: true
+
+commands:
+  analyze_audio: "npm run align -- --song {slug}"
+  consume_contracts: "node pipeline/consume_storyboard.mjs --song {slug} --dir {work_dir}"
+  beauty_probe: "uv run --python 3.11 --with bpy --with pillow --with scipy --with numpy python3 {bake_script} --beauty-only"
+  preview_6s: "node pipeline/render_video.mjs --song {slug} --start {preview_start} --duration 6 --fps 60 --no-covers --out {work_dir}/03-render/preview_6s.mp4"
+  render_full: "node pipeline/render_video.mjs --song {slug} --clip --fps 60 --out {work_dir}/03-render/final_60fps.mp4"
+  technical_qa: "node pipeline/audit_plan.mjs --song {slug}"
+  generate_covers: "python3 pipeline/generate_covers.py --song {slug} --mp4 {work_dir}/03-render/final_60fps.mp4"
+
+adapter_guide: "docs/ENGINE_ADAPTER.md"

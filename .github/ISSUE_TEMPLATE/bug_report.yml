@@ -1,0 +1,43 @@
+name: Bug Report
+description: Report a bug in the Web Studio, 3D renderers, physics solvers, or CLI
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please **do not attach copyrighted audio or lyrics files** — reproduce with a built-in demo (`summer-breeze`, `shuidiaogetou`, `nocturne-etude`) or a short original/synthetic sample whenever possible.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `npm run studio -- audit summer-breeze --style paper-diorama`
+        2. Observe ...
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Windows 10 / 11
+        - Linux (Ubuntu / Debian / Arch / etc.)
+        - Web Browser Only (GitHub Pages Demo)
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Environment Diagnostics (`npm run studio -- doctor`)
+      description: Paste the output of `npm run studio -- doctor` (redact any local directory names if preferred).
+      render: text

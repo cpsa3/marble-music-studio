@@ -1,0 +1,21 @@
+{
+  "slug": "shuidiaogetou",
+  "title": "水调歌头",
+  "artist": "苏轼（公版） · 原创古筝编曲",
+  "license": "CC0-1.0 / Public Domain",
+  "themeId": "ink-porcelain",
+  "coverTheme": "ink-porcelain",
+  "sealChar": "月",
+  "gravity": 2600,
+  "seed": 202602,
+  "sensitivity": 0.88,
+  "minGap": 0.14,
+  "audioFile": "audio.mp3",
+  "lyricsFile": "lyrics.lrc",
+  "chartFile": "chart.json",
+  "midiFile": "melody.mid",
+  "highlight": {
+    "start": 20.0,
+    "duration": 38.0
+  }
+}
